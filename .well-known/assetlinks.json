@@ -5,4 +5,12 @@
     "package_name": "io.github.ironman85959_sudo.twa",
     "sha256_cert_fingerprints": ["F2:38:AA:90:EB:34:F3:C2:AE:76:F4:29:14:B2:0B:5E:E1:B7:C5:8B:1E:C2:74:8A:6F:7A:08:37:5D:40:A4:0A"]
   }
+},
+{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.ironman85959sudo.filtrom",
+    "sha256_cert_fingerprints": ["05:A6:63:1A:E3:9C:36:C8:5C:A2:DA:6F:69:09:4B:51:66:1E:F5:9A:C8:5D:57:C2:C5:6E:FF:FB:20:8E:C9:6F"]
+  }
 }]
