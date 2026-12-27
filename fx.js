@@ -1,0 +1,50 @@
+(function(){
+var d=document,root=d.documentElement;
+function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var css=d.createElement('style');
+css.textContent=`
+.fx-bar{position:fixed;left:12px;bottom:12px;z-index:20;display:flex;gap:8px}
+.fx-bar button{font:700 14px system-ui,sans-serif;padding:10px 14px;border-radius:30px;border:1px solid #16bfae;background:#0d1b36;color:#fff;cursor:pointer}
+html.dark body{background:#0b1222;color:#e8eefc}
+html.dark header{background:#0b1222f2;border-color:#23304d}
+html.dark .ice,html.dark .note{background:#121c33}
+html.dark .btn{background:#1668c7;color:#fff}
+html.dark .btn.line{background:none;color:#fff;border-color:#e8eefc}
+html.dark .product{background:#101d3d}
+html.dark footer,html.dark ol li,html.dark .banner{border-color:#23304d}
+html.dark main a:not(.btn){color:#6db6ff}
+html.dark input{background:#0b1222;color:#fff}
+.shots{perspective:900px}
+.fx-hide{opacity:0;transform:translateY(40px) rotateY(-25deg) scale(.9)}
+.shots img{transition:opacity .7s,transform .7s}
+.shots img:hover{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.shots img{transition:none}}`;
+d.head.appendChild(css);
+var hi={"What we do":"हम क्या करते हैं","Apps":"ऐप्स","About":"परिचय","Contact":"संपर्क","Mobile apps that":"ऐसे मोबाइल ऐप्स जो","help people connect":"लोगों को जोड़ते हैं",
+"Meet Filtrom, a social app for real friends, and Vibzo, a creator platform by our friend Ayush. Both are in development.":"मिलिए Filtrom से, असली दोस्तों का सोशल ऐप, और Vibzo से, हमारे दोस्त Ayush का क्रिएटर प्लेटफ़ॉर्म। दोनों अभी बन रहे हैं।",
+"See our apps":"हमारे ऐप्स देखें","Contact us":"संपर्क करें","Android apps":"Android ऐप्स","Native apps written in Kotlin with Jetpack Compose.":"Kotlin और Jetpack Compose से बने नेटिव ऐप्स।","Cloud backends":"क्लाउड बैकएंड","Sign-in, live data, storage and security rules on Firebase.":"Firebase पर साइन-इन, लाइव डेटा, स्टोरेज और सुरक्षा नियम।","Web pages":"वेब पेज","Fast, mobile-first sites for products and organisations.":"प्रोडक्ट और संस्थाओं के लिए तेज़, मोबाइल-फ़र्स्ट साइट।","App design":"ऐप डिज़ाइन","Clear screens, themes and language choices for people in different places.":"साफ़ स्क्रीन, थीम और अलग-अलग जगह के लोगों के लिए भाषा के विकल्प।",
+"Our social app for real friends: share moments, chat and call in one place.":"असली दोस्तों का हमारा सोशल ऐप: पल शेयर करें, चैट और कॉल, सब एक जगह।","Posts and stories":"पोस्ट और स्टोरी","Reels with an editing studio":"एडिटिंग स्टूडियो के साथ रील्स","Chat and groups":"चैट और ग्रुप","Video calls with screen sharing":"स्क्रीन शेयरिंग के साथ वीडियो कॉल","Live streaming":"लाइव स्ट्रीमिंग","Themes and profile banners":"थीम और प्रोफ़ाइल बैनर","In development":"अभी बन रहा है","About the app":"ऐप के बारे में",
+"Create, share, connect and play. An all-in-one creator platform by our friend Ayush.":"बनाएँ, शेयर करें, जुड़ें और खेलें। हमारे दोस्त Ayush का ऑल-इन-वन क्रिएटर प्लेटफ़ॉर्म।","Short videos and posts":"छोटे वीडियो और पोस्ट","Your own channel":"आपका अपना चैनल","Avatar and channel banners":"अवतार और चैनल बैनर","Premium Banner Store":"प्रीमियम बैनर स्टोर","Likes, comments and subscribers":"लाइक, कमेंट और सब्सक्राइबर","Gaming zone":"गेमिंग ज़ोन",
+"How an app gets built":"ऐप कैसे बनता है","We agree on the problem and the first version.":"पहले समस्या और पहला वर्ज़न तय करते हैं।","We sketch the screens before writing code.":"कोड लिखने से पहले स्क्रीन बनाते हैं।","We build in small parts and test each one.":"छोटे हिस्सों में बनाते और हर हिस्सा जाँचते हैं।","We release, listen to users and keep improving.":"रिलीज़ करते हैं, यूज़र की सुनते हैं और सुधारते रहते हैं।",
+"About Neolab":"Neolab के बारे में","Neolab Technologies is a mobile app publisher focused on useful, friendly products. We prefer small, steady releases and features that people ask for.":"Neolab Technologies उपयोगी और आसान ऐप बनाने वाली टीम है। हम छोटे, लगातार अपडेट और लोगों के माँगे फ़ीचर पर ध्यान देते हैं।",
+"Updates":"नई ख़बरें","Vibzo has a new look":"Vibzo का नया रूप","December 2026: a new name and logo.":"दिसंबर 2026: नया नाम और लोगो।","Apps in development":"ऐप्स पर काम जारी","December 2026: we are working on Filtrom and Vibzo.":"दिसंबर 2026: हम Filtrom और Vibzo पर काम कर रहे हैं।",
+"Tell me when it launches":"लॉन्च होने पर बताएँ","Notify me":"मुझे बताएँ","Your email":"आपकी ईमेल","Your email is sent to us through FormSubmit and used only for launch news. If you are under 18, ask a parent first.":"आपकी ईमेल FormSubmit के ज़रिए हमें मिलती है और सिर्फ़ लॉन्च की ख़बर के लिए इस्तेमाल होगी। 18 से कम हैं तो पहले माता-पिता से पूछें।","Team":"टीम","Have a question or a project idea? Email us.":"कोई सवाल या आइडिया? हमें ईमेल करें।","Privacy policy":"प्राइवेसी पॉलिसी","Privacy":"प्राइवेसी",
+"A social app for real friends: posts, reels, chat, calls and live video.":"असली दोस्तों का सोशल ऐप: पोस्ट, रील्स, चैट, कॉल और लाइव वीडियो।","A creator platform by Ayush: videos, channels, community and games.":"Ayush का क्रिएटर प्लेटफ़ॉर्म: वीडियो, चैनल, कम्युनिटी और गेम।","A social app for real friends, made by Neolab Technologies.":"Neolab Technologies का बनाया असली दोस्तों का सोशल ऐप।","What you can do":"आप क्या कर सकते हैं","Share posts, stories and reels":"पोस्ट, स्टोरी और रील्स शेयर करें","Chat one to one or in groups":"अकेले या ग्रुप में चैट करें","Make voice and video calls, with screen sharing":"स्क्रीन शेयरिंग के साथ वॉइस और वीडियो कॉल","Go live":"लाइव जाएँ","Personalise your profile with themes and banners":"थीम और बैनर से प्रोफ़ाइल सजाएँ","Screenshots":"स्क्रीनशॉट","Get the app":"ऐप पाएँ","Support":"मदद","Email":"ईमेल करें","Before you join":"जुड़ने से पहले","You must be at least 10 years old. If you are under 18, use Filtrom with a parent or guardian’s permission. Read our":"आपकी उम्र कम से कम 10 साल होनी चाहिए। 18 से कम हैं तो माता-पिता की अनुमति से Filtrom इस्तेमाल करें। पढ़ें हमारी","privacy policy":"प्राइवेसी पॉलिसी",
+"An all-in-one creator platform by our friend Ayush. Create, share, connect and play.":"हमारे दोस्त Ayush का ऑल-इन-वन क्रिएटर प्लेटफ़ॉर्म। बनाएँ, शेयर करें, जुड़ें और खेलें।","Upload short videos and publish posts":"छोटे वीडियो अपलोड करें और पोस्ट डालें","Set your avatar and channel banner":"अपना अवतार और चैनल बैनर लगाएँ","Buy premium banners from the Banner Store":"बैनर स्टोर से प्रीमियम बैनर खरीदें","Like, comment, share and subscribe":"लाइक, कमेंट, शेयर और सब्सक्राइब करें","Play games inside the app":"ऐप के अंदर गेम खेलें","Thank you":"धन्यवाद","We have received your email.":"हमें आपकी ईमेल मिल गई।","Back to home":"होम पर वापस"};
+var nodes=[],w=d.createTreeWalker(d.body,4),n;
+while((n=w.nextNode())){var k=n.nodeValue.replace(/\s+/g,' ').trim();if(hi[k]&&!/SCRIPT|STYLE/.test(n.parentNode.nodeName)&&!/privacy\.html/.test(location.pathname))nodes.push([n,n.nodeValue,k])}
+var bar=d.createElement('div');bar.className='fx-bar';
+var th=d.createElement('button'),ln=d.createElement('button');bar.append(th,ln);d.body.appendChild(bar);
+function theme(dark){root.classList.toggle('dark',dark);th.textContent=dark?'☀️':'🌙';th.setAttribute('aria-label',dark?'Light mode':'Dark mode')}
+function lang(h){root.lang=h?'hi':'en';ln.textContent=h?'English':'हिन्दी';nodes.forEach(function(x){x[0].nodeValue=h?' '+hi[x[2]]+' ':x[1]});var i=d.querySelector('input[type=email]');if(i)i.placeholder=h?hi['Your email']:'Your email'}
+var t=get('theme');theme(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches);
+lang(get('lang')==='hi');
+if(!nodes.length)ln.hidden=true;
+th.onclick=function(){var v=!root.classList.contains('dark');set('theme',v?'dark':'light');theme(v)};
+ln.onclick=function(){var v=root.lang!=='hi';set('lang',v?'hi':'en');lang(v)};
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.remove('fx-hide');io.unobserve(e.target)}})},{threshold:.15});
+d.querySelectorAll('.shots img').forEach(function(i,x){i.classList.add('fx-hide');i.style.transitionDelay=(x%4)*.12+'s';i.addEventListener('transitionend',function(){i.style.transitionDelay='0s'});io.observe(i)})}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
