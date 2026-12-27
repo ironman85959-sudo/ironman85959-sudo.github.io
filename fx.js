@@ -53,3 +53,31 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 d.querySelectorAll('.shots img').forEach(function(i,x){i.classList.add('fx-hide');i.style.transitionDelay=(x%4)*.12+'s';i.addEventListener('transitionend',function(){i.style.transitionDelay='0s'});io.observe(i)})}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
+(function(){
+var d=document,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var css=d.createElement('style');
+css.textContent=`
+.fx-intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#0d1b36;color:#fff;font:700 1.3rem Sora,system-ui,sans-serif;animation:fxOut .45s ease 1.5s forwards}
+.fx-intro i{display:flex;width:112px;height:112px;border-radius:28px;background:#fff;align-items:center;justify-content:center;animation:fxPop .8s cubic-bezier(.2,1.5,.4,1) both}
+.fx-intro img{width:84px;height:84px;object-fit:contain}
+.fx-intro span{animation:fxUp .6s ease .5s both}
+.fx-intro b{width:150px;height:4px;border-radius:4px;background:linear-gradient(90deg,#2ee59d,#1668c7);animation:fxLine 1s ease .5s both}
+@keyframes fxPop{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+@keyframes fxUp{from{transform:translateY(20px);opacity:0}}
+@keyframes fxLine{from{transform:scaleX(0)}}
+@keyframes fxOut{to{opacity:0;visibility:hidden}}
+.fx-glow{position:relative;isolation:isolate;transition:transform .2s ease}
+.fx-glow::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),rgba(46,229,157,.28),transparent 70%)}
+.fx-glow.on::after{opacity:1}`;
+d.head.appendChild(css);
+var seen;try{seen=sessionStorage.getItem('intro');sessionStorage.setItem('intro','1')}catch(e){}
+if(!seen&&!calm){var o=d.createElement('div');o.className='fx-intro';o.setAttribute('aria-hidden','true');o.innerHTML='<i><img src="mark.png" alt=""></i><span>Neolab Technologies</span><b></b>';d.body.appendChild(o);var end=function(){o.remove()};o.onclick=end;setTimeout(end,2000)}
+d.querySelectorAll('.cols div,.product .wrap,.note').forEach(function(c){
+c.classList.add('fx-glow');
+if(c.parentNode.classList.contains('cols')){c.style.padding='14px 12px';c.style.borderRadius='12px'}
+function move(e){var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');c.classList.add('on');
+if(!calm&&e.pointerType==='mouse'&&c.parentNode.classList.contains('cols'))c.style.transform='translate('+(x/r.width-.5)*8+'px,'+(y/r.height-.5)*8+'px)'}
+function off(){c.classList.remove('on');c.style.transform=''}
+c.addEventListener('pointermove',move);c.addEventListener('pointerdown',move);
+['pointerleave','pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,off)})});
+})();
