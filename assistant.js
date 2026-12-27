@@ -1,5 +1,5 @@
 (function(){
-var mail='kuttabhai1222@gmail.com';
+var mail='NeolabTechnologies1@gmail.com';
 var QA=[
 ['What is Filtrom?','filtrom about app kya hai what','Filtrom is a social app by Neolab: posts, stories, reels, chat, calls and live video.'],
 ['How do I download it?','download install apk uptodown milega kaise playstore','Filtrom is coming to Uptodown. The link will appear on the Filtrom page once it is approved.'],
