@@ -2,7 +2,7 @@
 var mail='NeolabTechnologies1@gmail.com';
 var QA=[
 ['What is Filtrom?','filtrom about app kya hai what','Filtrom is a social app by Neolab: posts, stories, reels, chat, calls and live video.'],
-['How do I download it?','download install apk uptodown milega kaise playstore','Filtrom is coming to Uptodown. The link will appear on the Filtrom page once it is approved.'],
+['How do I download it?','download install apk uptodown milega kaise playstore','Filtrom is in development, so there is no download yet.'],
 ['Is it free?','free price paisa paise cost charge','Filtrom is free to use. It shows ads, and some extras can be bought in the app.'],
 ['How old must I be?','age umar umr child bachche years','You must be at least 10. Under 18 needs a parent or guardian’s permission.'],
 ['How do I sign in?','sign login signup register account banaye google email','You can sign in with Google or with your email and a password.'],
