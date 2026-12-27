@@ -1,11 +1,16 @@
 (function(){
 var d=document,root=d.documentElement;
+function svg(p){return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>'}
+var SUN=svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+MOON=svg('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'),
+GLOBE=svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>');
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var css=d.createElement('style');
 css.textContent=`
 .fx-bar{position:fixed;left:12px;bottom:12px;z-index:20;display:flex;gap:8px}
-.fx-bar button{font:700 14px system-ui,sans-serif;padding:10px 14px;border-radius:30px;border:1px solid #16bfae;background:#0d1b36;color:#fff;cursor:pointer}
+.fx-bar button[hidden]{display:none}
+.fx-bar button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:42px;font:700 14px system-ui,sans-serif;padding:10px 14px;border-radius:30px;border:1px solid #16bfae;background:#0d1b36;color:#fff;cursor:pointer}
 html.dark body{background:#0b1222;color:#e8eefc}
 html.dark header{background:#0b1222f2;border-color:#23304d}
 html.dark .ice,html.dark .note{background:#121c33}
@@ -36,8 +41,8 @@ var nodes=[],w=d.createTreeWalker(d.body,4),n;
 while((n=w.nextNode())){var k=n.nodeValue.replace(/\s+/g,' ').trim();if(hi[k]&&!/SCRIPT|STYLE/.test(n.parentNode.nodeName)&&!/privacy\.html/.test(location.pathname))nodes.push([n,n.nodeValue,k])}
 var bar=d.createElement('div');bar.className='fx-bar';
 var th=d.createElement('button'),ln=d.createElement('button');bar.append(th,ln);d.body.appendChild(bar);
-function theme(dark){root.classList.toggle('dark',dark);th.textContent=dark?'☀️':'🌙';th.setAttribute('aria-label',dark?'Light mode':'Dark mode')}
-function lang(h){root.lang=h?'hi':'en';ln.textContent=h?'English':'हिन्दी';nodes.forEach(function(x){x[0].nodeValue=h?' '+hi[x[2]]+' ':x[1]});var i=d.querySelector('input[type=email]');if(i)i.placeholder=h?hi['Your email']:'Your email'}
+function theme(dark){root.classList.toggle('dark',dark);th.innerHTML=dark?SUN:MOON;th.setAttribute('aria-label',dark?'Light mode':'Dark mode')}
+function lang(h){root.lang=h?'hi':'en';ln.innerHTML=GLOBE+'<span>'+(h?'English':'हिन्दी')+'</span>';nodes.forEach(function(x){x[0].nodeValue=h?' '+hi[x[2]]+' ':x[1]});var i=d.querySelector('input[type=email]');if(i)i.placeholder=h?hi['Your email']:'Your email'}
 var t=get('theme');theme(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches);
 lang(get('lang')==='hi');
 if(!nodes.length)ln.hidden=true;
