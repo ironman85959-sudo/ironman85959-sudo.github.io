@@ -24,7 +24,7 @@ document.body.append(box,btn);
 var log=box.querySelector('#nl'),form=box.querySelector('#nf'),input=form.querySelector('input');
 function say(t,me){var p=document.createElement('p');p.textContent=t;if(me)p.className='me';log.appendChild(p);log.scrollTop=log.scrollHeight}
 function answer(q){
-  var words=q.toLowerCase().split(/[^a-z0-9]+/).filter(function(w){return w.length>2});
+  var skip=['kya','hai','kaise','how','what','mera','the','app','kare','karu'];var words=q.toLowerCase().split(/[^a-z0-9]+/).filter(function(w){return w.length>2&&skip.indexOf(w)<0});
   var best=null,top=0;
   QA.forEach(function(item){var keys=item[1].split(' ');var score=0;words.forEach(function(w){if(keys.indexOf(w)>-1)score+=['app','filtrom','how','account','kaise'].indexOf(w)>-1?1:3});if(score>top){top=score;best=item}});
   return best?best[2]:'I don’t know that one yet. Please email '+mail+'.';
